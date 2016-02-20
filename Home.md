@@ -7,7 +7,7 @@ For offline use, you can download the help file (CHM) here:
 **[Portable WebDAV Library offline documentation](https://decatec.de/ext/PortableWebDAVLibrary/Doc/DecaTec.WebDav.Documentation.chm)**
 
 ----
-There are two levels of abstractions included in this library: A low level abstraction (class **WebDavClient**) which supports direct access to a WebDAV server and a higher level of abstraction (class **WebDavSession**) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
+There are two levels of abstractions included in this library: A low level abstraction (class `WebDavClient`) which supports direct access to a WebDAV server and a higher level of abstraction (class `WebDavSession`) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
 
 # WebDavSession
 The WebDavSession should be sufficient for most use cases regarding WebDAV access. It provides a high level of abstraction and hides most of the WebDAV specific details (like sending or receiving XML content strings) and supports an easy access to WebDAV servers.
