@@ -7,6 +7,10 @@ For offline use, you can download the help file (CHM) here:
 **[Portable WebDAV Library offline documentation](https://decatec.de/ext/PortableWebDAVLibrary/Doc/DecaTec.WebDav.Documentation.chm)**
 
 ----
+
+**Important:** Currently there are problems when using the Portable WebDAV Library in a UWP project. See the [wiki article](https://github.com/DecaTec/Portable-WebDAV-Library/wiki/Portable-WebDAV-Library-in-UWP-projects) for more information.
+
+----
 There are two levels of abstractions included in this library: A low level abstraction (class `WebDavClient`) which supports direct access to a WebDAV server and a higher level of abstraction (class `WebDavSession`) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
 
 # WebDavSession
