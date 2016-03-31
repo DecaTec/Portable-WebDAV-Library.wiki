@@ -11,9 +11,13 @@ This bug will be fixed in a future release of the System.Net.Http assembly. Unti
 In order to use the Protable WebDAV Library in a UWP project, a reference to a pre-release version of System.Net.Http has to be added:
 * Right click on your project in Visual Studio 
 * _Manage NuGet Packages..._
+
+![](https://cloud.githubusercontent.com/assets/9428899/14184677/9ec47a0e-f776-11e5-9caa-4c306d088d6a.png)
 * Browse
 * Search for 'System.Net.Http' and tick the option _Include prerelease_
 * Install the latest beta version of this package
+
+![](https://cloud.githubusercontent.com/assets/9428899/14184678/9ec48878-f776-11e5-9374-a4c89cef5f98.png)
 
 **Keep in mind that when using a pre-release package, there might be other bugs or side effects.**
 
