@@ -1,14 +1,21 @@
 _**This is just a quick overview of the Portable WebDAV Library with some sample code.**_
 
-A full (online) documentation of the library can be found here: 
-**[Portable WebDAV Library online documentation](https://decatec.de/ext/PortableWebDAVLibrary/Doc/index.html)**
+All samples show the usage of the UWP part of the library. The NetFx version works in a similar manner, but is using a slightly different API.
 
-For offline use, you can download the help file (CHM) here: 
-**[Portable WebDAV Library offline documentation](https://decatec.de/ext/PortableWebDAVLibrary/Doc/DecaTec.WebDav.Documentation.chm)**
+***
 
-----
 
-**Important:** Currently there are problems when using the Portable WebDAV Library in a UWP project. See the [wiki article](https://github.com/DecaTec/Portable-WebDAV-Library/wiki/Portable-WebDAV-Library-in-UWP-projects) for more information.
+A full documentation can be found here:
+
+**DecaTec.WebDav.NetFx**:
+
+* **[Portable WebDAV Library online documentation (NetFx)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/NetFx/index.html)**
+* **[Portable WebDAV Library offline documentation (NexFx), chm file](https://decatec.de/ext/PortableWebDAVLibrary/Doc/NetFx/DecaTec.WebDav.NetFx.Documentation.chm)**
+
+**DecaTec.WebDav.Uwp**:
+
+* **[Portable WebDAV Library online documentation (UWP)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/index.html)**
+* **[Portable WebDAV Library offline documentation (UWP), chm file)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/DecaTec.WebDav.Uwp.Documentation.chm)**
 
 ----
 There are two levels of abstractions included in this library: A low level abstraction (class `WebDavClient`) which supports direct access to a WebDAV server and a higher level of abstraction (class `WebDavSession`) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
@@ -18,14 +25,17 @@ The WebDavSession should be sufficient for most use cases regarding WebDAV acces
 
 See the following code which uses a WebDavSession to retrieve the content of a folder:
 
+	// The base URL of the WebDAV server.
+	var webDavServerUrl = "http://www.myserver.com/webdav/";
+
 	// Specify the user credentials and use it to create a WebDavSession instance.
-	var credentials = new WebDavCredential("UserName", "MyPassword");
-	var webDavSession = new WebDavSession(@"http://www.myserver/webdav/", credentials);
-	var items= await webDavSession.ListAsync(@"myfolder/");
+	var credentials = new PasswordCredential(webDavServerUrl, "MyUsername", "MyPassword");
+	var webDavSession = new WebDavSession(@"http://www.myserver.com/webdav/", credentials);
+	var items = await webDavSession.ListAsync(@"MyFolder/");
 
 	foreach (var item in items)
 	{
-		Console.WriteLine(item.Name);
+		// Handle the response (list of WebDavSessionListItems), e.g item.Uri is the URL of an item (folder or file).
 	}
 
 
@@ -34,22 +44,24 @@ When the WebDavSession is not sufficient for specific operations, there is also 
 
 See the following code which uses a WebDavClient to retrieve the content of a Folder (the same as done above with a WebDavSession):
 
-	// Specify the user credentials and pass it to a HttpClientHandler.
-	var credentials = new WebDavCredential("UserName", "MyPassword");
-	var httpClientHandler = new HttpClientHandler();
-	httpClientHandler.Credentials = credentials;
-	httpClientHandler.PreAuthenticate = true;
+		// The base URL of the WebDAV server.
+	var webDavServerUrl = "http://www.myserver.com/webdav/";
 
-	// Use the HttpClientHandler to create the WebDavClient.
-	var webDavClient = new WebDavClient(httpClientHandler);
+	// Specify the user credentials and pass it to a HttpBaseProtocolFilter.
+	var credentials = new PasswordCredential(webDavServerUrl, "MyUserName", "MyPassword");
+	var httpBaseProtocolFilter = new HttpBaseProtocolFilter();
+	httpBaseProtocolFilter.ServerCredential = credentials;
+
+	// Use the HttpBaseProtocolFilter (with credentials) to create a new WebDavClient.
+	var webDavClient = new WebDavClient(httpBaseProtocolFilter);
 
 	// Create a PropFind object with represents a so called allprop request.
-	PropFind pf = PropFind.CreatePropFindAllProp();
-	var response = await webDavClient.PropFindAsync(@"http://www.myserver/webdav/myfolder/", WebDavDepthHeaderValue.Infinity, pf);
+	var pf = PropFind.CreatePropFindAllProp();
+	var response = await webDavClient.PropFindAsync("http://www.myserver.com/webdav/MyFolder/", WebDavDepthHeaderValue.Infinity, pf);
 
 	// You could also use an XML string directly for use with the WebDavClient.
-	//var xmlString = "<?xml version=\"1.0\" encoding=\"utf-8\"?><D:propfind xmlns:D=\"DAV:\"><D:allprop /></D:propfind";
-	//var response = await webDavClient.PropFindAsync(@"http://www.myserver/webdav/myfolder/", WebDavDepthHeaderValue.Infinity, xmlString);
+	//var xmlString = "&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;utf-8\&quot;?&gt;&lt;D:propfind xmlns:D=\&quot;DAV:\&quot;&gt;&lt;D:allprop /&gt;&lt;/D:propfind&gt;";
+	//var response = await webDavClient.PropFindAsync(@"http://www.myserver.com/webdav/MyFolder/", WebDavDepthHeaderValue.Infinity, xmlString);
 
 	// Use the WebDavResponseContentParser to parse the response message and get a MultiStatus instance (this is also an async method).
 	var multistatus = await WebDavResponseContentParser.ParseMultistatusResponseContentAsync(response.Content);
@@ -57,8 +69,11 @@ See the following code which uses a WebDavClient to retrieve the content of a Fo
 	// Now you can use the MultiStatus object to get access to the items properties.
 	foreach (var responseItem in multistatus.Response)
 	{
-		Console.WriteLine(responseItem.Href);
+		// Handle propfind multistatus response, e.g responseItem.Href is the URL of an item (folder or file).
 	}
+
+	// Dispose the WebDavClient when it is not longer needed.
+	webDavClient.Dispose();
 
 # Locking
 The Portable WebDAV Library also supports WebDAV locking.
@@ -73,7 +88,7 @@ Most communication regarding WebDAV is realized with XML strings sent or receive
 # Development
 For development, you will need:
 
-* Visual Studio 2012/2013/2015
+* Visual Studio 2013 (or later)
 * [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) (for project documentation)
 
 # Unit tests
