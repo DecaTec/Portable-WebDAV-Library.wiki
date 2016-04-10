@@ -1,3 +1,9 @@
+**IMPORTANT:**
+This information is outdated with version 0.3.0.0 of the Portable WebDAV Library. When using v0.3.0.0 (or later), there is no need for the workaround anymore because the library was split in two separate parts: **DecaTec.WebDav.NetFx** (for .NET Framework, Windows 8, Windows Phone8 and ASP.NET Core) and **DecaTec.WebDav.Uwp** (for Windows 8.1, Windows Phone 8.1 and UWP apps).
+
+***
+
+
 The Portable WebDAV Library is compatible with .NET Framework 4.5, Windows 8/8.1, Windows Phone 8/8.1, ASP.NET Core 5.0 and of course the Universal Windows Platform (UWP).
 
 The library contains the class _WebDavClient_ which derives from [System.Net.Http.HttpClient](https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=vs.118).aspx) in order to send WebDAV requests. 
