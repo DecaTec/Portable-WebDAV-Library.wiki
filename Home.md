@@ -82,6 +82,8 @@ Using a WebDavSession makes WebDAV locking pretty easy, because the WebDavSessio
 
 For example code demonstrating locking with WebDavClient or WebDavSession, see the documentation of these classes.
 
+However, keep in mind that some WebDAV servers (e.g. Nextcloud/ownCloud) do not support WebDAV locking.
+
 # WebDAV object model
 Most communication regarding WebDAV is realized with XML strings sent or received in the content of requests or responses. The library contains the WebDAV object model implemented in classes/enums, so there is no need to build up or parse any XML strings directly. Of course you can also use XML strings directly.
 
