@@ -15,7 +15,7 @@ A full documentation can be found here:
 **DecaTec.WebDav.Uwp**:
 
 * **[Portable WebDAV Library online documentation (UWP)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/index.html)**
-* **[Portable WebDAV Library offline documentation (UWP), chm file)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/DecaTec.WebDav.Uwp.Documentation.chm)**
+* **[Portable WebDAV Library offline documentation (UWP), chm file](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/DecaTec.WebDav.Uwp.Documentation.chm)**
 
 ----
 There are two levels of abstractions included in this library: A low level abstraction (class `WebDavClient`) which supports direct access to a WebDAV server and a higher level of abstraction (class `WebDavSession`) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
