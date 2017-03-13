@@ -90,7 +90,7 @@ Most communication regarding WebDAV is realized with XML strings sent or receive
 # Development
 For development, you will need:
 
-* Visual Studio 2013 (or later)
+* Visual Studio 2013 (or later). When using Visual Studio 2017, the Windows 8.1 SDK has to be installed in order to build the project.
 * [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) (for project documentation)
 
 # Unit tests
