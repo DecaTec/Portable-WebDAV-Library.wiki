@@ -17,19 +17,20 @@ There are two levels of abstractions included in this library: A low level abstr
 The WebDavSession should be sufficient for most use cases regarding WebDAV access. It provides a high level of abstraction and hides most of the WebDAV specific details (like sending or receiving XML content strings) and supports an easy access to WebDAV servers.
 
 See the following code which uses a WebDavSession to retrieve the content of a folder:
+```
+// The base URL of the WebDAV server.
+var webDavServerUrl = "http://www.myserver.com/webdav/";
 
-`// The base URL of the WebDAV server.`
-`var webDavServerUrl = "http://www.myserver.com/webdav/";`
+// Specify the user credentials and use it to create a WebDavSession instance.
+var credentials = new NetworkCredential("MyUsername", "MyPassword");
+var webDavSession = new WebDavSession(@"http://www.myserver.com/webdav/", credentials);
+var items = await webDavSession.ListAsync(@"MyFolder/");
 
-`// Specify the user credentials and use it to create a WebDavSession instance.`
-`var credentials = new NetworkCredential("MyUsername", "MyPassword");`
-`var webDavSession = new WebDavSession(@"http://www.myserver.com/webdav/", credentials);`
-`var items = await webDavSession.ListAsync(@"MyFolder/");`
-
-`foreach (var item in items)`
-`{`
-    `// Handle the response (list of WebDavSessionListItems), e.g item.Uri is the URL of an item (folder or file).`
-`}`
+foreach (var item in items)
+{
+    // Handle the response (list of WebDavSessionListItems), e.g item.Uri is the URL of an item (folder or file).
+}
+```
 
 # WebDavClient
 When the WebDavSession is not sufficient for specific operations, there is also a low level WebDAV access: WebDavClient. This class inherits from System.Net.Http.HttpClient and offers all WebDAV specific operations in the same style as the HttpClient. By using WebDavClient, you can use all of the WebDAV operations specified in RFC 4918. The use of WebDavClient is recommended for users who are familiar with the WebDAV speficifaction.
