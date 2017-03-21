@@ -7,15 +7,8 @@ All samples show the usage of the UWP part of the library. The NetFx version wor
 
 A full documentation can be found here:
 
-**DecaTec.WebDav.NetFx**:
-
-* **[Portable WebDAV Library online documentation (NetFx)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/NetFx/index.html)**
-* **[Portable WebDAV Library offline documentation (NexFx), chm file](https://decatec.de/ext/PortableWebDAVLibrary/Doc/NetFx/DecaTec.WebDav.NetFx.Documentation.chm)**
-
-**DecaTec.WebDav.Uwp**:
-
-* **[Portable WebDAV Library online documentation (UWP)](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/index.html)**
-* **[Portable WebDAV Library offline documentation (UWP), chm file](https://decatec.de/ext/PortableWebDAVLibrary/Doc/Uwp/DecaTec.WebDav.Uwp.Documentation.chm)**
+* **[Portable WebDAV Library online documentation ](https://decatec.de/ext/PortableWebDAVLibrary/Doc/index.html)**
+* **[Portable WebDAV Library offline documentation, chm file](https://decatec.de/ext/PortableWebDAVLibrary/Doc/DecaTec.WebDav.Documentation.chm)**
 
 ----
 There are two levels of abstractions included in this library: A low level abstraction (class `WebDavClient`) which supports direct access to a WebDAV server and a higher level of abstraction (class `WebDavSession`) which hides most of the direct WebDAV communication and provides an easy access to WebDAV resources.
