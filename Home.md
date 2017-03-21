@@ -36,8 +36,8 @@ foreach (var item in items)
 When the WebDavSession is not sufficient for specific operations, there is also a low level WebDAV access: WebDavClient. This class inherits from System.Net.Http.HttpClient and offers all WebDAV specific operations in the same style as the HttpClient. By using WebDavClient, you can use all of the WebDAV operations specified in RFC 4918. The use of WebDavClient is recommended for users who are familiar with the WebDAV speficifaction.
 
 See the following code which uses a WebDavClient to retrieve the content of a Folder (the same as done above with a WebDavSession):
-
-	// The base URL of the WebDAV server.
+```
+// The base URL of the WebDAV server.
 var webDavServerUrl = @"http://www.myserver.com/webdav/";
 
 // Specify the user credentials and pass it to a HttpBaseProtocolFilter.
@@ -70,6 +70,7 @@ foreach (var responseItem in multistatus.Response)
 
 // Dispose the WebDavClient when it is not longer needed.
 webDavClient.Dispose();
+```
 
 # Locking
 The Portable WebDAV Library also supports WebDAV locking.
