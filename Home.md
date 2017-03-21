@@ -36,36 +36,39 @@ When the WebDavSession is not sufficient for specific operations, there is also 
 
 See the following code which uses a WebDavClient to retrieve the content of a Folder (the same as done above with a WebDavSession):
 
-		// The base URL of the WebDAV server.
-	var webDavServerUrl = "http://www.myserver.com/webdav/";
+	// The base URL of the WebDAV server.
+var webDavServerUrl = @"http://www.myserver.com/webdav/";
 
-	// Specify the user credentials and pass it to a HttpBaseProtocolFilter.
-	var credentials = new PasswordCredential(webDavServerUrl, "MyUserName", "MyPassword");
-	var httpBaseProtocolFilter = new HttpBaseProtocolFilter();
-	httpBaseProtocolFilter.ServerCredential = credentials;
+// Specify the user credentials and pass it to a HttpBaseProtocolFilter.
+var credentials = new NetworkCredential("MyUserName", "MyPassword");
 
-	// Use the HttpBaseProtocolFilter (with credentials) to create a new WebDavClient.
-	var webDavClient = new WebDavClient(httpBaseProtocolFilter);
+var httpClientHandler = new HttpClientHandler()
+{
+    Credentials = credentials
+};
 
-	// Create a PropFind object with represents a so called allprop request.
-	var pf = PropFind.CreatePropFindAllProp();
-	var response = await webDavClient.PropFindAsync("http://www.myserver.com/webdav/MyFolder/", WebDavDepthHeaderValue.Infinity, pf);
+// Use the HttpClientHandler (with credentials) to create a new WebDavClient.
+var webDavClient = new WebDavClient(httpClientHandler);
 
-	// You could also use an XML string directly for use with the WebDavClient.
-	//var xmlString = "&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;utf-8\&quot;?&gt;&lt;D:propfind xmlns:D=\&quot;DAV:\&quot;&gt;&lt;D:allprop /&gt;&lt;/D:propfind&gt;";
-	//var response = await webDavClient.PropFindAsync(@"http://www.myserver.com/webdav/MyFolder/", WebDavDepthHeaderValue.Infinity, xmlString);
+// Create a PropFind object with represents a so called 'allprop' request.
+var pf = PropFind.CreatePropFindAllProp();
+var response = await webDavClient.PropFindAsync(webDavServerUrl + @"/MyFolder/", WebDavDepthHeaderValue.Infinity, pf);
 
-	// Use the WebDavResponseContentParser to parse the response message and get a MultiStatus instance (this is also an async method).
-	var multistatus = await WebDavResponseContentParser.ParseMultistatusResponseContentAsync(response.Content);
+// You could also use an XML string directly for use with the WebDavClient.
+//var xmlString = "&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;utf-8\&quot;?&gt;&lt;D:propfind xmlns:D=\&quot;DAV:\&quot;&gt;&lt;D:allprop /&gt;&lt;/D:propfind&gt;";
+//var response = await webDavClient.PropFindAsync(webDavServerUrl + @"/MyFolder/", WebDavDepthHeaderValue.Infinity, xmlString);
 
-	// Now you can use the MultiStatus object to get access to the items properties.
-	foreach (var responseItem in multistatus.Response)
-	{
-		// Handle propfind multistatus response, e.g responseItem.Href is the URL of an item (folder or file).
-	}
+// Use the WebDavResponseContentParser to parse the response message and get a MultiStatus instance (this is also an async method).
+var multistatus = await WebDavResponseContentParser.ParseMultistatusResponseContentAsync(response.Content);
 
-	// Dispose the WebDavClient when it is not longer needed.
-	webDavClient.Dispose();
+// Now you can use the MultiStatus object to get access to the items properties.
+foreach (var responseItem in multistatus.Response)
+{
+    // Handle propfind multistatus response, e.g responseItem.Href is the URL of an item (folder or file).
+}
+
+// Dispose the WebDavClient when it is not longer needed.
+webDavClient.Dispose();
 
 # Locking
 The Portable WebDAV Library also supports WebDAV locking.
