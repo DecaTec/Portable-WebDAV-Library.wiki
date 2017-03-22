@@ -1,0 +1,2 @@
+To be able to use the Portable WebDAV Library in an (UWP) app, the capability _Private Networks (Client & Server)_ has to be specified in app's manifest (_Package.appxmanifest_).
+When this capability is missing, an exception will be thrown when trying to access WebDAV resources.
