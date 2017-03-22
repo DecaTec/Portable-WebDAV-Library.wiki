@@ -19,7 +19,7 @@ The WebDavSession should be sufficient for most use cases regarding WebDAV acces
 See the following code which uses a WebDavSession to retrieve the content of a folder:
 ```
 // The base URL of the WebDAV server.
-var webDavServerUrl = "http://www.myserver.com/webdav/";
+var webDavServerUrl = @"http://www.myserver.com/webdav/";
 
 // Specify the user credentials and use it to create a WebDavSession instance.
 var credentials = new NetworkCredential("MyUsername", "MyPassword");
