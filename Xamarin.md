@@ -1,0 +1,23 @@
+As the Portable WebDAV Library targets .NETStandard 1.1, it can also be used in [Xamarin](https://www.xamarin.com/) projects (UWP/iOS/Android).
+
+This page lists some topics when developing for iOS/Android using the Portable WebDAV Library.
+
+# Relative Uris
+When it comes to relative Uris, the class System.Uri behaves a little different on iOS/Android which can result in exceptions raised in the library.
+
+Have a look at following exaple:
+````cs
+var myUri = new Uri("/folder", UriKind.RelativeOrAbsolute) 
+````
+
+- On Windows systems, the Uri created is a relative Uri with no `Scheme` and `Host`.
+- On iOS/Android, the Uri created is an absolute Uri (`file:///folder`) with the `Scheme` 'file'. 
+
+This can result in exceptions thrown in the library code ("The absolute URIs provided do not have the same host/scheme"), e.g. on `WebDavSession.ListAsync`:
+
+````cs
+var webDavSession = new WebDavSession(new Uri("http://localhost"), new NetworkCredential("user", "pass"));
+var items = await webDavSession.ListAsync("/folder"); // Will raise exception
+````
+
+**For now, there isn't a solution to that problem, but in the next version of the Portable WebDAV Library (v0.7.1.0), this behavior will be fixed.**
