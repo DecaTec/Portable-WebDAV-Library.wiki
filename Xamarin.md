@@ -3,7 +3,7 @@ As the Portable WebDAV Library targets .NETStandard 1.1, it can also be used in 
 This page lists some topics when developing for iOS/Android using the Portable WebDAV Library.
 
 # Relative Uris
-When it comes to relative Uris, the class System.Uri behaves a little different on iOS/Android which can result in exceptions raised in the library.
+When it comes to relative Uris, the class `System.Uri` behaves a little different on iOS/Android which can result in exceptions raised in the library.
 
 Have a look at following exaple:
 ````cs
@@ -20,4 +20,10 @@ var webDavSession = new WebDavSession(new Uri("http://localhost"), new NetworkCr
 var items = await webDavSession.ListAsync("/folder"); // Will raise exception
 ````
 
-**For now, there isn't a solution to that problem, but in the next version of the Portable WebDAV Library (v0.7.1.0), this behavior will be fixed.**
+**Solution:**
+As of version 0.7.1.0, the Portable WebDAV Library handles these issues internally.
+When an absolute `Uri` with the `Scheme` "File" is passed to the library, it gets converted into a relative `Uri` automatically.
+
+When using the library on Xamarin projects, creating a new `Uri` by using this `Uri` constructor should be avoided: `new Uri("/folder", UriKind.RelativeOrAbsolute)`.
+
+But as a little helper, the class `UriHelper` from the library now contains two new methods (`CreateUriFromUrl` and `TryCreateUriFromUrl`) which can be used to create a `Uri` from a URL string.
