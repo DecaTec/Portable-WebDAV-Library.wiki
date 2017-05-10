@@ -22,7 +22,7 @@ var items = await webDavSession.ListAsync("/folder"); // Will raise exception
 
 **Solution:**
 As of version 0.7.1.0, the Portable WebDAV Library handles these issues internally.
-When an absolute `Uri` with the `Scheme` "File" is passed to the library, it gets converted into a relative `Uri` automatically.
+When an absolute `Uri` with the `Scheme` "file" is passed to the library, it gets converted into a relative `Uri` automatically.
 
 When using the library on Xamarin projects, creating a new `Uri` by using this `Uri` constructor should be avoided: `new Uri("/folder", UriKind.RelativeOrAbsolute)`.
 
