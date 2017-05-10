@@ -7,7 +7,7 @@ When it comes to relative Uris, the class `System.Uri` behaves a little differen
 
 Have a look at following example:
 ````cs
-var myUri = new Uri("/folder", UriKind.RelativeOrAbsolute) 
+var myUri = new Uri("/folder", UriKind.RelativeOrAbsolute);
 ````
 
 - On Windows systems, the Uri created is a relative Uri with no `Scheme` and `Host`.
