@@ -22,14 +22,12 @@ var webDavServerUrl = @"https://www.myserver.com/webdav/";
 var credentials = new NetworkCredential("MyUsername", "MyPassword");
 
 // Create a WebDavSession with the HttpBaseProtocolFilter.
-var webDavSession = new WebDavSession(webDavServerUrl, credentials);
-
-var items = await webDavSession.ListAsync(@"MyFolder/");
-
-foreach (var item in items)
+using (var webDavSession = new WebDavSession(webDavServerUrl, credentials))
 {
-    // Handle the response (list of WebDavSessionListItems).
-}
+    var items = await webDavSession.ListAsync(@"MyFolder/");
 
-webDavSession.Dispose();
-```
+    foreach (var item in items)
+    {
+        // Handle the response (list of WebDavSessionListItems).
+    }
+}```
