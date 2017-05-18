@@ -6,7 +6,7 @@ This page lists some topics when developing for iOS/Android using the Portable W
 When it comes to relative Uris, the class `System.Uri` behaves a little different on iOS/Android which can result in exceptions raised in the library.
 
 Have a look at following example:
-````cs
+````csharp
 var myUri = new Uri("/folder", UriKind.RelativeOrAbsolute);
 ````
 
@@ -15,7 +15,7 @@ var myUri = new Uri("/folder", UriKind.RelativeOrAbsolute);
 
 This can result in exceptions thrown in the library code ("The absolute URIs provided do not have the same host/scheme"), e.g. on `WebDavSession.ListAsync`:
 
-````cs
+````csharp
 var webDavSession = new WebDavSession(new Uri("http://localhost"), new NetworkCredential("user", "pass"));
 var items = await webDavSession.ListAsync("/folder"); // Will raise exception
 ````
