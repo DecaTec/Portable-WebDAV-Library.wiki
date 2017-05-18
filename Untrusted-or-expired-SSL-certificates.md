@@ -3,7 +3,7 @@ The Portable WebDAV Library can be used with WebDAV servers using a SSL certific
 **It is up to the application/app using the Portable WebDAV Library to handle these certificate errors.**
 
 See this example when untrusted/expired certificates are used:
-```
+```csharp
 // Use the ServicePointManager.ServerCertificateValidationCallback to ignore certificate errors.
 // This call should be done before trying to access any WebDAV resources, otherwise an exception will be thrown.
 ServicePointManager.ServerCertificateValidationCallback += (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors) =>
@@ -30,4 +30,5 @@ using (var webDavSession = new WebDavSession(webDavServerUrl, credentials))
     {
         // Handle the response (list of WebDavSessionListItems).
     }
-}```
+}
+```
