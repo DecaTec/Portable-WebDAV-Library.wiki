@@ -27,3 +27,9 @@ When an absolute `Uri` with the `Scheme` "file" is passed to the library, it get
 When using the library on Xamarin projects, creating a new `Uri` by using this `Uri` constructor should be avoided: `new Uri("/folder", UriKind.RelativeOrAbsolute)`.
 
 But as a little helper, the class `UriHelper` from the library now contains two new methods (`CreateUriFromUrl` and `TryCreateUriFromUrl`) which can be used to create a `Uri` from a URL string.
+
+# Unknown WebDAV properties
+
+Currently unknown WebDAV properties are not supported when using the Portable WebDAV Library on Xamarin. This is due to the fact that these `AdditionalProperties` of `Prop` cannot be (de-) serialized on Xamarin. The operations will throw an exception that the `XmlAnyElementAttribute` cannot be applied to `XElement` arrays.
+
+As a workaround, use `WebDavClient` providing XML strings directly (e.g. for PropFind). These XML strings need to be created by the client using the library.
