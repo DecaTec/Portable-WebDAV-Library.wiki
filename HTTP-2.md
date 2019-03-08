@@ -1,6 +1,6 @@
-The Portable WebDAV Library has full HTTP/2 support. But for compatibility reasons (Xamarin), the default is still HTTP/1.1.
+The Portable WebDAV Library has full HTTP/2 support and uses HTTP/2 as default. 
 
-In oder to use HTTP/2, use the property `HttpVersion` or an overloaded constructor of `WebDavClient`/`WebDavSession`:
+When you cannot use HTTP/2, use the property `HttpVersion` or an overloaded constructor of `WebDavClient`/`WebDavSession` in order to set a different HTTP version:
 
 ````csharp
 public async Task<IList<WebDavSessionItem>> List()
@@ -13,8 +13,8 @@ public async Task<IList<WebDavSessionItem>> List()
 
     using (var webDavSession = new WebDavSession(webDavServerUrl, credentials, new Version(2, 0)))
     {
-        // You could also use the property HttpVersion to use HTTP/2:
-        // webDavSession.HttpVersion = new Version(2, 0);
+        // Set HTTP version to 1.1:
+        // webDavSession.HttpVersion = new Version(1, 1);
 
         var list = await webDavSession.ListAsync("/");
         return list;
