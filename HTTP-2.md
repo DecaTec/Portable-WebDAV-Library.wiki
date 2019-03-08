@@ -14,7 +14,7 @@ public async Task<IList<WebDavSessionItem>> List()
     using (var webDavSession = new WebDavSession(webDavServerUrl, credentials, new Version(2, 0)))
     {
         // Set HTTP version to 1.1:
-        // webDavSession.HttpVersion = new Version(1, 1);
+        webDavSession.HttpVersion = new Version(1, 1);
 
         var list = await webDavSession.ListAsync("/");
         return list;
